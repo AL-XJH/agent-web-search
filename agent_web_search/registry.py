@@ -4,23 +4,26 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from .providers import (
+    ZhihuProvider,
+    TinyFishProvider,
+    KeenableProvider,
+    FeedCoopProvider,
     ArkProvider,
     BraveProvider,
     CodexAlphaProvider,
     DDGSProvider,
     DeepSeekProvider,
     ExaProvider,
-    FeedCoopProvider,
     GeminiProvider,
     GrokProvider,
-    KeenableProvider,
     MessagesProvider,
     ParallelProvider,
+    PerplexityProvider,
     ResponsesProvider,
     TavilyProvider,
-    TinyFishProvider,
     YouProvider,
-    ZhihuProvider,
+    ZhipuChatSearchProvider,
+    ZhipuWebSearchProvider,
 )
 from .providers.base import Provider
 
@@ -55,11 +58,6 @@ PROVIDER_SPECS = {
         "DEEPSEEK_API_KEY",
     ),
     "exa": ProviderSpec(ExaProvider, "Exa web search", "EXA_API_KEY"),
-    "feedcoop": ProviderSpec(
-        FeedCoopProvider,
-        "Volcengine FeedCoop global search",
-        "FEEDCOOP_API_KEY",
-    ),
     "gemini": ProviderSpec(
         GeminiProvider,
         "Gemini Google Search grounding",
@@ -80,6 +78,11 @@ PROVIDER_SPECS = {
         "Parallel LLM-optimized web search",
         "PARALLEL_API_KEY",
     ),
+    "perplexity": ProviderSpec(
+        PerplexityProvider,
+        "Perplexity structured Search API",
+        "PERPLEXITY_API_KEY",
+    ),
     "responses": ProviderSpec(
         ResponsesProvider,
         "Generic Responses API web search",
@@ -90,6 +93,26 @@ PROVIDER_SPECS = {
         "Tavily web search",
         "TAVILY_API_KEY",
     ),
+    "you": ProviderSpec(
+        YouProvider,
+        "You.com Search API",
+        "YDC_API_KEY",
+    ),
+    "zhipu_web_search": ProviderSpec(
+        ZhipuWebSearchProvider,
+        "Zhipu standalone Web Search API",
+        "ZHIPU_WEB_SEARCH_API_KEY",
+    ),
+    "zhipu_chat_search": ProviderSpec(
+        ZhipuChatSearchProvider,
+        "Zhipu Chat Completions Web Search",
+        "ZHIPU_CHAT_SEARCH_API_KEY",
+    ),
+    "feedcoop": ProviderSpec(
+        FeedCoopProvider,
+        "Volcengine FeedCoop global search",
+        "FEEDCOOP_API_KEY",
+    ),
     "keenable": ProviderSpec(
         KeenableProvider,
         "Keenable web search API",
@@ -99,11 +122,6 @@ PROVIDER_SPECS = {
         TinyFishProvider,
         "TinyFish Search API",
         "TINYFISH_API_KEY",
-    ),
-    "you": ProviderSpec(
-        YouProvider,
-        "You.com Search API",
-        "YDC_API_KEY",
     ),
     "zhihu": ProviderSpec(
         ZhihuProvider,

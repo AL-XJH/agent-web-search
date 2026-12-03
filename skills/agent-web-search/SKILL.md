@@ -15,7 +15,7 @@ engine, providers, inputs, response shape, and all-provider failure payload.
 
 - **Always pass complete natural-language questions**: Formulate your query as a full sentence with explicit context, goals, and constraints.
 - **Do NOT use fragmented keyword queries**: Avoid short Google/Baidu-style keywords (e.g. do **NOT** search `"NVIDIA earnings Q3"` or `"DeepSeek V3 benchmark"`).
-- **Why this matters**: Upstream model providers (`ark`, `deepseek`, `gemini`, `grok`) and semantic search engines (`exa`, `parallel`) use neural models to read, reason, and ground citations. Feeding them fragmented keywords deprives the model of semantic context and severely degrades grounding and synthesis quality.
+- **Why this matters**: Upstream model providers (`ark`, `deepseek`, `gemini`, `grok`, `zhipu_chat_search`) and semantic search engines (`exa`, `parallel`) use neural models to read, reason, and ground citations. Feeding them fragmented keywords deprives the model of semantic context and severely degrades grounding and synthesis quality.
 
 | Query Style | Example | Result Quality |
 | :--- | :--- | :--- |
@@ -49,18 +49,28 @@ registered at startup. The current Provider IDs are:
   `messages` (`AGENT_WEB_SEARCH_MESSAGES_API_KEY` plus
   `AGENT_WEB_SEARCH_MESSAGES_BASE_URL`),
   `responses` (`AGENT_WEB_SEARCH_RESPONSES_API_KEY` plus
-  `AGENT_WEB_SEARCH_RESPONSES_BASE_URL`).
+  `AGENT_WEB_SEARCH_RESPONSES_BASE_URL`),
+  and `zhipu_chat_search` (`ZHIPU_CHAT_SEARCH_API_KEY`).
 - **Agent search:** `brave` (`BRAVE_SEARCH_API_KEY`), `exa` (`EXA_API_KEY`
   or its configured free MCP endpoint), `parallel` (`PARALLEL_API_KEY` or
-  its configured free MCP endpoint), `tavily` (`TAVILY_API_KEY`),
-  `you` (`YDC_API_KEY`), `keenable` (`KEENABLE_API_KEY`),
-  `tinyfish` (`TINYFISH_API_KEY` or `MCP_TINYFISH_API_KEY`), `zhihu`
-  (`ZHIHU_ACCESS_SECRET`, sent as a Bearer token with a
-  seconds-resolution `X-Request-Timestamp`), and `feedcoop`
-  (`FEEDCOOP_API_KEY`, Volcengine's `global_search`).
+  its configured free MCP endpoint), `perplexity` (`PERPLEXITY_API_KEY`),
+  `tavily` (`TAVILY_API_KEY`), `you` (`YDC_API_KEY`), and
+  `zhipu_web_search` (`ZHIPU_WEB_SEARCH_API_KEY`).
 
 Provider-specific model and endpoint overrides, HTTP settings, and the complete
-placeholder environment template are in `.env.example`.
+placeholder environment template are in `.env.example`. For the two Zhipu
+surfaces, configure them independently, for example:
+
+```bash
+AGENT_WEB_SEARCH_PROVIDERS=zhipu_web_search
+ZHIPU_WEB_SEARCH_API_KEY=<server-side-key>
+agent-web-search "智谱最近发布了哪些新的模型能力和开发工具？" --provider zhipu_web_search
+```
+
+Use `zhipu_chat_search` instead when a model-generated answer is wanted; it uses
+`ZHIPU_CHAT_SEARCH_API_KEY` and optionally
+`AGENT_WEB_SEARCH_ZHIPU_CHAT_MODELS`. Never use a shared `ZHIPU_API_KEY`
+fallback or pass either credential as a CLI/MCP argument.
 
 ## Run a search
 
