@@ -11,14 +11,18 @@ from .providers import (
     DDGSProvider,
     DeepSeekProvider,
     ExaProvider,
+    FeedCoopProvider,
     GeminiProvider,
     GrokProvider,
+    KeenableProvider,
     MessagesProvider,
     ParallelProvider,
     PerplexityProvider,
     ResponsesProvider,
     TavilyProvider,
+    TinyFishProvider,
     YouProvider,
+    ZhihuProvider,
     ZhipuChatSearchProvider,
     ZhipuWebSearchProvider,
 )
@@ -58,6 +62,11 @@ PROVIDER_SPECS = {
         "DEEPSEEK_API_KEY",
     ),
     "exa": ProviderSpec(ExaProvider, "Exa web search", "EXA_API_KEY"),
+    "feedcoop": ProviderSpec(
+        FeedCoopProvider,
+        "Volcengine FeedCoop global search",
+        "FEEDCOOP_API_KEY",
+    ),
     "gemini": ProviderSpec(
         GeminiProvider,
         "Gemini Google Search grounding",
@@ -67,6 +76,11 @@ PROVIDER_SPECS = {
         GrokProvider,
         "Grok web search and X Search",
         "XAI_API_KEY",
+    ),
+    "keenable": ProviderSpec(
+        KeenableProvider,
+        "Keenable web search API",
+        "KEENABLE_API_KEY",
     ),
     "messages": ProviderSpec(
         MessagesProvider,
@@ -93,10 +107,20 @@ PROVIDER_SPECS = {
         "Tavily web search",
         "TAVILY_API_KEY",
     ),
+    "tinyfish": ProviderSpec(
+        TinyFishProvider,
+        "TinyFish Search API",
+        "TINYFISH_API_KEY",
+    ),
     "you": ProviderSpec(
         YouProvider,
         "You.com Search API",
         "YDC_API_KEY",
+    ),
+    "zhihu": ProviderSpec(
+        ZhihuProvider,
+        "Zhihu open-platform content search",
+        "ZHIHU_ACCESS_SECRET",
     ),
     "zhipu_web_search": ProviderSpec(
         ZhipuWebSearchProvider,

@@ -1,10 +1,10 @@
 # Search Providers Reference
 
-**Agent Web Search** exposes **17 independent search backends** behind one unified `web_search` contract. Providers are grouped by the type of capability they deliver:
+**Agent Web Search** exposes **21 independent search backends** behind one unified `web_search` contract. Providers are grouped by the type of capability they deliver:
 
 - **1 Traditional Search Fallback:** `ddgs` (DuckDuckGo, keyless default).
 - **8 Model-Native Grounding Providers:** `ark`, `codex_alpha`, `deepseek`, `gemini`, `grok`, `messages`, `responses`, `zhipu_chat_search` — return synthesized `answer` prose alongside cited `results`.
-- **8 Agent Search APIs:** `exa`, `parallel` (both keyless defaults), `brave`, `context`, `perplexity`, `tavily`, `you`, `zhipu_web_search` — return structured, citation-friendly `results`.
+- **12 Agent Search APIs:** `exa`, `parallel` (both keyless defaults), `brave`, `context`, `feedcoop`, `keenable`, `perplexity`, `tavily`, `tinyfish`, `you`, `zhihu`, `zhipu_web_search` — return structured, citation-friendly `results`. The four fork additions are `feedcoop`, `keenable`, `tinyfish`, and `zhihu`.
 
 > **Free, keyless defaults:** `ddgs`, `exa`, and `parallel` are enabled by default (`AGENT_WEB_SEARCH_PROVIDERS=ddgs,exa,parallel`) and work with zero API keys. Exa and Parallel automatically use their free MCP transports until an API key is provided.
 
@@ -227,3 +227,16 @@ Each provider maps shared controls (`max_results` and `time_range`) to its nativ
 | **Zhipu Web Search** | Native `count`, local deduplication and cap | Native recency filter |
 | **Zhipu Chat Search** | Native `count`, local deduplication and cap | Native recency filter |
 | **Responses** | Local deduplication and cap | Prompt constraint |
+
+---
+
+## Fork-Only Providers (AL-XJH)
+
+These providers exist only in the AL-XJH fork of agent-web-search. Enable them by adding the ID to `AGENT_WEB_SEARCH_PROVIDERS` and setting the corresponding key.
+
+| Provider | Credential | Endpoint override |
+| --- | --- | --- |
+| `keenable` | `KEENABLE_API_KEY` | `AGENT_WEB_SEARCH_KEENABLE_ENDPOINT` (`https://api.keenable.ai/v1/search`) |
+| `tinyfish` | `TINYFISH_API_KEY` or `MCP_TINYFISH_API_KEY` | `AGENT_WEB_SEARCH_TINYFISH_ENDPOINT` (`https://api.search.tinyfish.ai`) |
+| `zhihu` | `ZHIHU_ACCESS_SECRET` | `AGENT_WEB_SEARCH_ZHIHU_ENDPOINT` (`https://developer.zhihu.com/api/v1/content/zhihu_search`) |
+| `feedcoop` | `FEEDCOOP_API_KEY` | `AGENT_WEB_SEARCH_FEEDCOOP_ENDPOINT` (`https://open.feedcoopapi.com/search_api/global_search`) |
